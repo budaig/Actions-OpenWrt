@@ -23,14 +23,15 @@ sed -i 's/192.168.6.1/192.168.8.1/g' package/base-files/files/bin/config_generat
 #sed -i 's/OpenWrt/budairt/g' package/base-files/files/bin/config_generate
 
 cat > package/base-files/files/etc/banner << EOF
-  _______                     ________        __
- |       |.-----.-----.-----.|  |  |  |.----.|  |_
- |   -   ||  _  |  -__|     ||  |  |  ||   _||   _|
- |_______||   __|_____|__|__||________||__|  |____|
-          |__| W I R E L E S S   B U D A I
- -----------------------------------------------------
+.___                               __         .__
+|   | _____   _____   ____________/  |______  |  |
+|   |/     \ /     \ /  _ \_  __ \   __\__  \ |  |
+|   |  Y Y  \  Y Y  (  <_> )  | \/|  |  / __ \|  |__
+|___|__|_|  /__|_|  /\____/|__|   |__| (____  /____/
+          \/      \/  Redmi AX6K  \/
+ ------------------------------------------------------
  %D %V, %C
- -----------------------------------------------------
+ ------------------------------------------------------
 EOF
 
 # pushd feeds/packages/net/xray-core/tools/po2lmo
@@ -127,12 +128,12 @@ sleep 1
 
 ## fix 21.02 loading webpage error
 # # sed -i 's/admin\/services\/lucky/admin\/services\/lucky\/setting/g' package/diy/lucky/luci-app-lucky/root/usr/share/luci/menu.d/luci-app-lucky.json 
-cp -f ${GITHUB_WORKSPACE}/_modFiles/2lucky/luci-app-lucky.json package/diy/lucky/luci-app-lucky/root/usr/share/luci/menu.d/luci-app-lucky.json
-if [ $? -eq 0 ]; then
-    echo "luci-app-lucky.json copied"
-else
-    echo "luci-app-lucky.json copy failed"
-fi
+# cp -f ${GITHUB_WORKSPACE}/_modFiles/2lucky/luci-app-lucky.json package/diy/lucky/luci-app-lucky/root/usr/share/luci/menu.d/luci-app-lucky.json
+# if [ $? -eq 0 ]; then
+    # echo "luci-app-lucky.json copied"
+# else
+    # echo "luci-app-lucky.json copy failed"
+# fi
 
 # ## use custom binary ver 2.24.0
 # cp -f ${GITHUB_WORKSPACE}/_modFiles/2lucky/luckyMakefile package/diy/lucky/lucky/Makefile
@@ -170,7 +171,7 @@ else
     echo "quickfile-go folder copy failed"
 fi
 chmod +x package/diy/quickfile-go/
-ls -al package/diy/quickfile-go/
+# ls -al package/diy/quickfile-go/
 
 # ## add OpenAppFilter oaf
 rm -rf feeds/luci/applications/luci-app-appfilter
@@ -385,7 +386,7 @@ rm -rf feeds/packages/net/chinadns-ng   #(250809  openwrt21.02 PKG_VERSION:=2023
 rm -rf feeds/luci/applications/luci-app-chinadns-ng
 
 # git clone https://github.com/izilzty/openwrt-chinadns-ng -b master package/diy/chinadns-ng #(250809 PKG_VERSION:=2023.06.05)
-git clone https://github.com/pexcn/openwrt-chinadns-ng -b master package/diy/chinadns-ng  #(250809 PKG_VERSION:=2023.10.28   未适配 2.0 的新功能   PKG_VERSION:=2024.10.14 https://github.com/zfl9/chinadns-ng/commit/39d4881f83fa139b52cff9d8e306c4313bf758ad)
+# git clone https://github.com/pexcn/openwrt-chinadns-ng -b master package/diy/chinadns-ng  #(250809 PKG_VERSION:=2023.10.28   未适配 2.0 的新功能   PKG_VERSION:=2024.10.14 https://github.com/zfl9/chinadns-ng/commit/39d4881f83fa139b52cff9d8e306c4313bf758ad)
 # # # chng_ver=2024.11.17
 # # # chng_SHA256=($(curl -sL https://github.com/zfl9/chinadns-ng/releases/download/$chng_ver/chinadns-ng+wolfssl_noasm@aarch64-linux-musl@generic+v8a@fast+lto | shasum -a 256))
 # chng_ver=2025.08.09
@@ -397,12 +398,12 @@ git clone https://github.com/pexcn/openwrt-chinadns-ng -b master package/diy/chi
 # git clone https://github.com/muink/openwrt-chinadns-ng -b master package/diy/chinadns-ng #(250809 PKG_VERSION:=2024.10.14)
 
 # op1 start: custom install chinadns-ng bin for chinadns-dn and xray bin for paswal
-cp -f ${GITHUB_WORKSPACE}/_modFiles/2chinadns-ng/ver2Makefile package/diy/chinadns-ng/Makefile
-if [ $? -eq 0 ]; then
-    echo "chinadns-ng.Makefile copied"
-else
-    echo "chinadns-ng.Makefile copy failed"
-fi
+# cp -f ${GITHUB_WORKSPACE}/_modFiles/2chinadns-ng/ver2Makefile package/diy/chinadns-ng/Makefile
+# if [ $? -eq 0 ]; then
+    # echo "chinadns-ng.Makefile copied"
+# else
+    # echo "chinadns-ng.Makefile copy failed"
+# fi
 # op1 end
 
 # op2 start: custom install chinadns-ng bin for chinadns-dn and sing-box bin for paswal
@@ -475,13 +476,13 @@ sed -i '34i \endif' package/diy/smartdns/Makefile
 
 ## add anti-ad data
 mkdir -p package/diy/luci-app-smartdns/root/etc/smartdns || echo "Failed to create /luci-app-smartdns/root/etc/smartdns"
-cp -f ${GITHUB_WORKSPACE}/_modFiles/2smartdns/dns_rules_update.sh package/diy/luci-app-smartdns/root/etc/smartdns/dns_rules_update.sh
+cp -f ${GITHUB_WORKSPACE}/_modFiles/2smartdns/dns_rules_update.sh package/diy/luci-app-smartdns/root/etc/dns_rules_update.sh
 if [ $? -eq 0 ]; then
     echo "dns_rules_update copied"
 else
     echo "dns_rules_update copy failed"
 fi
-chmod +x package/diy/luci-app-smartdns/root/etc/smartdns/dns_rules_update.sh
+chmod +x package/diy/luci-app-smartdns/root/etc/dns_rules_update.sh
 
 cp -f ${GITHUB_WORKSPACE}/_modFiles/2smartdns/hostsfcm package/diy/luci-app-smartdns/root/etc/smartdns/hostsfcm.conf
 if [ $? -eq 0 ]; then
@@ -497,7 +498,7 @@ fi
     # echo "sitefcm copy failed"
 # fi
 
-cp -f ${GITHUB_WORKSPACE}/_modFiles/2smartdns/hostsblockcustom package/diy/luci-app-smartdns/root/etc/smartdns/hostsblockcustom
+cp -f ${GITHUB_WORKSPACE}/_modFiles/2smartdns/hostsblockcustom package/diy/luci-app-smartdns/root/etc/hostsblockcustom
 if [ $? -eq 0 ]; then
     echo "hostsblockcustom copied"
 else
@@ -523,14 +524,14 @@ sleep 1
 ## add github & fcm hosts
 # urlgitfcmhosts="https://raw.githubusercontent.com/budaig/hostsgitfcm/refs/heads/master/hosts"
 urlgitfcmhosts="https://raw.githubusercontent.com/budaig/hostsgthfcm/refs/heads/main/hosts"
-curl -sL -m 30 --retry 2 "$urlgitfcmhosts" -o package/diy/luci-app-smartdns/root/etc/smartdns/hostsgitfcm.txt
+curl -sL -m 30 --retry 2 "$urlgitfcmhosts" -o package/diy/luci-app-smartdns/root/etc/hostsgitfcm.txt
 
 ## add fcm hosts
-urlfcmhosts="https://raw.githubusercontent.com/yangFenTuoZi/fcm-hosts/refs/heads/master/hosts" 
-curl -sL -m 30 --retry 2 "$urlfcmhosts" -o package/diy/luci-app-smartdns/root/etc/smartdns/hostsfcm.txt
+# urlfcmhosts="https://raw.githubusercontent.com/yangFenTuoZi/fcm-hosts/refs/heads/master/hosts" 
+# curl -sL -m 30 --retry 2 "$urlfcmhosts" -o package/diy/luci-app-smartdns/root/etc/hostsfcm.txt
 
 ## add github hosts
-curl -sL -m 30 --retry 2 https://raw.hellogithub.com/hosts -o package/diy/luci-app-smartdns/root/etc/smartdns/hostsgithub.txt
+# curl -sL -m 30 --retry 2 https://raw.hellogithub.com/hosts -o package/diy/luci-app-smartdns/root/etc/hostsgithub.txt
 ## add githubhosts for smartdns
 urlgthosts="https://raw.githubusercontent.com/hululu1068/AdGuard-Rule/adrules/rules/github-hosts.conf"
 curl -sL -m 30 --retry 2 "$urlgthosts" -o package/diy/luci-app-smartdns/root/etc/smartdns/hostsgithub.conf
@@ -539,7 +540,7 @@ curl -sL -m 30 --retry 2 "$urlgthosts" -o package/diy/luci-app-smartdns/root/etc
 # urlhostsreject="https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockhosts.txt"
 # urlhostsreject="https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardDNS.txt"
 urlhostsreject="https://raw.githubusercontent.com/hululu1068/AdGuard-Rule/main/rule/hosts.txt"
-curl -sL -m 30 --retry 2 "$urlhostsreject" -o package/diy/luci-app-smartdns/root/etc/smartdns/hostsreject.txt
+curl -sL -m 30 --retry 2 "$urlhostsreject" -o package/diy/luci-app-smartdns/root/etc/hostsreject.txt
 
 ## add hululu1068 / 217heidai/adblockfilters | smartdns规则 二选一
 urlreject="https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblocksmartdnslite.conf"
@@ -556,12 +557,12 @@ curl -sL -m 30 --retry 2 "$urlreject" -o package/diy/luci-app-smartdns/root/etc/
 # curl -sL -m 30 --retry 2 "$urlncnlist" -o package/diy/luci-app-smartdns/root/etc/smartdns/siteproxy
 ## add china-list
 # https://raw.githubusercontent.com/pexcn/daily/gh-pages/chinalist/chinalist.txt
-urlchnlist="https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/china-list.txt"
-curl -sL -m 30 --retry 2 "$urlchnlist" -o package/diy/luci-app-smartdns/root/etc/smartdns/chnlist
+# urlchnlist="https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/china-list.txt"
+# curl -sL -m 30 --retry 2 "$urlchnlist" -o package/diy/luci-app-smartdns/root/etc/smartdns/chnlist
 ## add gfw list
 # https://raw.githubusercontent.com/pexcn/daily/gh-pages/gfwlist/gfwlist.txt
-urlgfwlist="https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/gfw.txt"
-curl -sL -m 30 --retry 2 "$urlgfwlist" -o package/diy/luci-app-smartdns/root/etc/smartdns/gfwlist
+# urlgfwlist="https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/gfw.txt"
+# curl -sL -m 30 --retry 2 "$urlgfwlist" -o package/diy/luci-app-smartdns/root/etc/smartdns/gfwlist
 ## add 秋风广告规则-hosts
 # urladhosts="https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-hosts.txt"
 # curl -sL -m 30 --retry 2 "$urladhosts"  -o package/diy/luci-app-smartdns/root/etc/AWAvenueadshosts.txt

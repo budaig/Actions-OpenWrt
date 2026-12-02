@@ -25,23 +25,14 @@ sed -i 's/192.168.1.1/192.168.8.1/g' package/base-files/files/bin/config_generat
 #sed -i 's/OpenWrt/budairt/g' package/base-files/files/bin/config_generate
 
 cat > package/base-files/files/etc/banner << EOF
-  # _______                     ________        __
- # |       |.-----.-----.-----.|  |  |  |.----.|  |_
- # |   -   ||  _  |  -__|     ||  |  |  ||   _||   _|
- # |_______||   __|_____|__|__||________||__|  |____|
-          # |__| W I R E L E S S   A X 6 K 
- # -----------------------------------------------------
- # %D %V, %C
- # -----------------------------------------------------
- 
 .___                               __         .__
 |   | _____   _____   ____________/  |______  |  |
 |   |/     \ /     \ /  _ \_  __ \   __\__  \ |  |
 |   |  Y Y  \  Y Y  (  <_> )  | \/|  |  / __ \|  |__
 |___|__|_|  /__|_|  /\____/|__|   |__| (____  /____/
-          \/      \/  BE FREE AND UNAFRAID  \/
+          \/      \/  Redmi AX6K  \/
  ------------------------------------------------------
- %D %V, %C Dave's Guitar
+ %D %V, %C
  ------------------------------------------------------
 EOF
 
@@ -200,7 +191,7 @@ else
     echo "quickfile-go folder copy failed"
 fi
 chmod +x package/diy/quickfile-go/
-ls -al package/diy/quickfile-go/
+# ls -al package/diy/quickfile-go/
 
 # ## add OpenAppFilter oaf
 rm -rf feeds/luci/applications/luci-app-appfilter
