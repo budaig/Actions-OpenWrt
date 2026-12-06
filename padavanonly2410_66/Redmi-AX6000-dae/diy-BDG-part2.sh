@@ -302,10 +302,10 @@ rm -rf feeds/luci/applications/luci-app-homeproxy
 
 # ## -------------- Dae   内核 >= 5.17 (immortalwrt 已包含) #As a successor of v2rayA, dae abandoned v2ray-core to meet the needs of users more freely.# ---------------------------
 
-rm -rf package/feeds/packages/dae
-rm -rf feeds/luci/applications/luci-app-dae
-rm -rf package/feeds/packages/daed
-rm -rf feeds/luci/applications/luci-app-daed
+# rm -rf package/feeds/packages/dae
+# rm -rf feeds/luci/applications/luci-app-dae
+# rm -rf package/feeds/packages/daed
+# rm -rf feeds/luci/applications/luci-app-daed
 
 # OpenWrt Official 23.05/SNAPSHOT
 # git clone -b main https://github.com/sbwml/luci-app-dae package/diy/dae
