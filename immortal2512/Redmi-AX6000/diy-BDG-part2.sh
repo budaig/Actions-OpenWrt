@@ -67,6 +67,14 @@ do
  echo "Deleted $cmd"
 done
 
+# firewall4 FullCone 补丁：25.12（master）的 firewall4 已升级到 2026-11-08，
+# 上游删掉了 config 里的 disable_ipv6 行，自带旧补丁第一块打不上导致编译失败；
+# 只有新版才用仓库里重做过的补丁替换，24.10 保持原样不动
+if grep -q "^PKG_SOURCE_DATE:=2026-11-08" package/network/config/firewall4/Makefile 2>/dev/null; then
+  cp "${GITHUB_WORKSPACE:-..}/immortal2512/Redmi-AX6000/patches/001-firewall4-add-support-for-fullcone-nat.patch" package/network/config/firewall4/patches/001-firewall4-add-support-for-fullcone-nat.patch
+  echo "已替换 firewall4 FullCone 补丁为适配新版（2026-11-08）的版本"
+fi
+
 # ## update golang 20.x to 27.x
 rm -rf feeds/packages/lang/golang
 git clone https://github.com/sbwml/packages_lang_golang -b 27.x feeds/packages/lang/golang

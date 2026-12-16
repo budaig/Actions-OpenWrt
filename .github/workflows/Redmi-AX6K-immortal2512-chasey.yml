@@ -131,6 +131,85 @@ jobs:
         cd openwrt
         bash "$GITHUB_WORKSPACE/$DIY_P1_SH"
 
+         # ========= 添加 hanwckf 110M / MTK U-Boot layout 大分区代码 =========
+    - name: Apply AX6000 hanwckf 110M / MTK U-Boot Layout Modifications
+      working-directory: /builder/openwrt
+      run: |
+        set -euo pipefail
+        # 防 CRLF 自检
+        if grep -q $'\r' "$0" 2>/dev/null; then
+          echo "ERROR: script contains CRLF line endings" >&2; exit 1
+        fi
+        # 1. 在 filogic-ext.mk 末尾追加 Device（红米AX6000 设备定义）
+        cat << 'EOF' >> target/linux/mediatek/image/filogic-ext.mk
+
+        define Device/xiaomi_redmi-router-ax6000-110m
+          DEVICE_VENDOR := Xiaomi
+          DEVICE_MODEL := Redmi Router AX6000
+          DEVICE_VARIANT := (110m layout)
+          DEVICE_DTS := mt7986a-xiaomi-redmi-router-ax6000-110m
+          DEVICE_DTS_DIR := ../dts-ext
+          DEVICE_PACKAGES := kmod-leds-ws2812b
+          UBINIZE_OPTS := -E 5
+          BLOCKSIZE := 128k
+          PAGESIZE := 2048
+        ifeq ($(IB),)
+        ifneq ($(CONFIG_TARGET_ROOTFS_INITRAMFS),)
+          ARTIFACTS := initramfs-factory.ubi
+          ARTIFACT/initramfs-factory.ubi := append-image-stage initramfs-kernel.bin | ubinize-kernel
+        endif
+        endif
+            IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+        endef
+        TARGET_DEVICES += xiaomi_redmi-router-ax6000-110m
+        EOF
+
+        echo "filogic-ext.mk done"
+        # 2. 创建全新的 hanwckf 110M / MTK U-Boot layout 大分区 DTS 设备树文件
+        cat << 'EOF' > target/linux/mediatek/dts-ext/mt7986a-xiaomi-redmi-router-ax6000-110m.dts
+        // SPDX-License-Identifier: (GPL-2.0 OR MIT)
+
+        /dts-v1/;
+        #include "mt7986a-xiaomi-redmi-router-ax6000.dtsi"
+
+        / {
+        	model = "Xiaomi Redmi Router AX6000 (110m layout)";
+        	compatible = "xiaomi,redmi-router-ax6000-mtkuboot", "mediatek,mt7986a";
+        };
+
+        &spi_nand_flash {
+        	mediatek,nmbm;
+        	mediatek,bmt-max-ratio = <1>;
+        	mediatek,bmt-max-reserved-blocks = <64>;
+        };
+
+        &partitions {
+        	partition@580000 {
+        		label = "crash";
+        		reg = <0x580000 0x40000>;
+        		read-only;
+        	};
+
+        	partition@5c0000 {
+        		label = "crash_log";
+        		reg = <0x5c0000 0x40000>;
+        		read-only;
+        	};
+
+        	partition@600000 {
+        		label = "ubi";
+        		reg = <0x600000 0x6e00000>;
+        	};
+        };
+        EOF
+        echo "dts done"
+        # 写入校验：失败立刻报错，不再静默通过
+        grep -q 'xiaomi_redmi-router-ax6000-110m' target/linux/mediatek/image/filogic-ext.mk
+        test -s target/linux/mediatek/dts/mt7986a-xiaomi-redmi-router-ax6000-110m.dts
+        ls -l target/linux/mediatek/dts/mt7986a-xiaomi-redmi-router-ax6000.dtsi
+
+        echo "✅ AX6000 hanwckf 110M / MTK U-Boot layout 大分区适配代码补丁应用成功！"
+
     - name: 更新 & 安装 feeds
       working-directory: /builder
       run: |
