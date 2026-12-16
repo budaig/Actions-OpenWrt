@@ -75,6 +75,33 @@ if grep -q "^PKG_SOURCE_DATE:=2026-11-08" package/network/config/firewall4/Makef
   echo "已替换 firewall4 FullCone 补丁为适配新版（2026-11-08）的版本"
 fi
 
+# ============ 110m 大分区机型注入 ============
+# # 注入的两样东西都在仓库 devices/ax6000-110m/ 里：
+# #   mt7986a-xiaomi-redmi-router-ax6000-110m.dts → target/linux/mediatek/dts/
+# #   filogic-110m-device.mk（机型定义）→ 追加到 target/linux/mediatek/image/filogic.mk 末尾
+
+# # DTS_SRC="${GITHUB_WORKSPACE:-..}/devices/ax6000-110m/mt7986a-xiaomi-redmi-router-ax6000-110m.dts"
+# # MK_SRC="${GITHUB_WORKSPACE:-..}/devices/ax6000-110m/filogic-110m-device.mk"
+# # cp "$DTS_SRC" target/linux/mediatek/dts/mt7986a-xiaomi-redmi-router-ax6000-110m.dts || { echo "110m DTS 注入失败"; exit 1; }
+# # cat "$MK_SRC" >> target/linux/mediatek/image/filogic.mk || { echo "110m 机型定义注入失败"; exit 1; }
+# # grep -q "xiaomi_redmi-router-ax6000-110m" target/linux/mediatek/image/filogic.mk || { echo "110m 机型定义未写入 filogic.mk"; exit 1; }
+# # [ -f target/linux/mediatek/dts/mt7986a-xiaomi-redmi-router-ax6000-110m.dts ] || { echo "110m DTS 未就位"; exit 1; }
+# # echo "110m 机型注入完成"
+# ============ 110m 大分区机型注入 ============
+
+# 注入的两样东西都在仓库 immortal2512/Redmi-AX6000/ax6000-110m/ 里：
+#   mt7986a-xiaomi-redmi-router-ax6000-110m.dts → target/linux/mediatek/dts-ext/
+#   filogic-110m-device.mk（机型定义）→ 追加到 target/linux/mediatek/image/filogic-ext.mk 末尾
+
+# DTS_SRC="${GITHUB_WORKSPACE:-..}/immortal2512/Redmi-AX6000/ax6000-110m/mt7986a-xiaomi-redmi-router-ax6000-110m.dts"
+# MK_SRC="${GITHUB_WORKSPACE:-..}/immortal2512/Redmi-AX6000/ax6000-110m/filogic-110m-device.mk"
+# cp "$DTS_SRC" target/linux/mediatek/dts-ext/mt7986a-xiaomi-redmi-router-ax6000-110m.dts || { echo "110m DTS 注入失败"; exit 1; }
+# cat "$MK_SRC" >> target/linux/mediatek/image/filogic-ext.mk || { echo "110m 机型定义注入失败"; exit 1; }
+# grep -q "xiaomi_redmi-router-ax6000-110m" target/linux/mediatek/image/filogic-ext.mk || { echo "110m 机型定义未写入 filogic-ext.mk"; exit 1; }
+# [ -f target/linux/mediatek/dts-ext/mt7986a-xiaomi-redmi-router-ax6000-110m.dts ] || { echo "110m DTS 未就位"; exit 1; }
+# echo "110m 机型注入完成"
+# ============ 110m 大分区机型注入 ============
+
 # ## update golang 20.x to 27.x
 rm -rf feeds/packages/lang/golang
 git clone https://github.com/sbwml/packages_lang_golang -b 27.x feeds/packages/lang/golang

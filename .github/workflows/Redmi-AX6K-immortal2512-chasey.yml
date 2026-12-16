@@ -170,7 +170,7 @@ jobs:
         // SPDX-License-Identifier: (GPL-2.0 OR MIT)
 
         /dts-v1/;
-        #include "mt7986a-xiaomi-redmi-router-ax6000.dtsi"
+        #include "../dts/mt7986a-xiaomi-redmi-router-ax6000.dtsi"
 
         / {
         	model = "Xiaomi Redmi Router AX6000 (110m layout)";
