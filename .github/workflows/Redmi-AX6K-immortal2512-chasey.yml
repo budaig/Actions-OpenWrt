@@ -174,7 +174,7 @@ jobs:
 
         / {
         	model = "Xiaomi Redmi Router AX6000 (110m layout)";
-        	compatible = "xiaomi,redmi-router-ax6000-mtkuboot", "mediatek,mt7986a";
+        	compatible = "xiaomi,redmi-router-ax6000-110m", "mediatek,mt7986a";
         };
 
         &spi_nand_flash {
