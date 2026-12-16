@@ -205,8 +205,8 @@ jobs:
         echo "dts done"
         # 写入校验：失败立刻报错，不再静默通过
         grep -q 'xiaomi_redmi-router-ax6000-110m' target/linux/mediatek/image/filogic-ext.mk
-        test -s target/linux/mediatek/dts/mt7986a-xiaomi-redmi-router-ax6000-110m.dts
-        ls -l target/linux/mediatek/dts/mt7986a-xiaomi-redmi-router-ax6000.dtsi
+        test -s target/linux/mediatek/dts-ext/mt7986a-xiaomi-redmi-router-ax6000-110m.dts
+        ls -l target/linux/mediatek/dts-ext/mt7986a-xiaomi-redmi-router-ax6000.dtsi
 
         echo "✅ AX6000 hanwckf 110M / MTK U-Boot layout 大分区适配代码补丁应用成功！"
 
