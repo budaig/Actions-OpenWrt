@@ -371,7 +371,8 @@ rm -rf feeds/luci/applications/luci-app-daed
 	# 卸载 wget -O - https://raw.githubusercontent.com/kenzok8/openwrt-daede/refs/heads/main/scripts/uninstall.sh | ash
 # git clone https://github.com/sbwml/v2ray-geodata package/diy/v2ray-geodata
 
-git clone -b main https://github.com/Pacalini/luci-app-dae package/diy/dae
+git clone -b main https://github.com/kozhini/luci-app-dae package/diy/dae   # no bin file, with geoo and bin update function
+# git clone -b main https://github.com/Pacalini/luci-app-dae package/diy/dae   # no bin file, need to combine with install script
 
 # git clone -b master https://github.com/QiuSimons/luci-app-daeuniverse package/diy/dae
 # git clone -b kix https://github.com/QiuSimons/luci-app-daed package/diy/daed
