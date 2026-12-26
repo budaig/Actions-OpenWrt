@@ -354,6 +354,8 @@ rm -rf feeds/luci/applications/luci-app-xray || echo "Failed to delete /luci-app
 # echo chinadns-ng v$chng_ver sha256=$chng_SHA256
 # ## ---------------------------------------------------------
 
+# ## --------------- nikki-rs (clash-rs) -----------------------------
+git clone -b main https://github.com/CHKayanami/OpenWrt-nikki-rs package/diy/nikki-rs
 
 # ## -------------- Dae   内核 >= 5.17 (immortalwrt 已包含) #As a successor of v2rayA, dae abandoned v2ray-core to meet the needs of users more freely.# ---------------------------
 
@@ -371,8 +373,11 @@ rm -rf feeds/luci/applications/luci-app-daed
 	# 卸载 wget -O - https://raw.githubusercontent.com/kenzok8/openwrt-daede/refs/heads/main/scripts/uninstall.sh | ash
 # git clone https://github.com/sbwml/v2ray-geodata package/diy/v2ray-geodata
 
-git clone -b main https://github.com/kozhini/luci-app-dae package/diy/dae   # no bin file, with geoo and bin update function
-# git clone -b main https://github.com/Pacalini/luci-app-dae package/diy/dae   # no bin file, need to combine with install script
+# git clone -b main https://github.com/kozhini/luci-app-dae package/diy/dae   # with bin geo file, with geoo and bin update function
+# # 去除 +dae
+# sed -i 's/LUCI_DEPENDS:=+luci-base +dae +curl +unzip +ca-bundle/LUCI_DEPENDS:=+luci-base +curl +unzip/g' package/diy/dae/Makefile
+
+git clone -b main https://github.com/Pacalini/luci-app-dae package/diy/dae   # no bin geo file, need to combine with install script
 
 # git clone -b master https://github.com/QiuSimons/luci-app-daeuniverse package/diy/dae
 # git clone -b kix https://github.com/QiuSimons/luci-app-daed package/diy/daed
