@@ -235,9 +235,9 @@ git clone -b master https://github.com/destan19/OpenAppFilter.git package/diy/Op
 
 
 # ## add parentcontrol
-# git clone -b main https://github.com/sirpdboy/luci-app-parentcontrol package/diy/parentcontrol
-git clone -b main https://github.com/budaig/luci-app-parentcontrol package/diy/parentcontrol
-# git clone -b main https://github.com/dsadaskwq/luci-app-parentcontrol package/diy/parentcontrol   #(已删)
+# git clone -b main https://github.com/sirpdboy/luci-app-parentcontrol package/diy/parentcontrol   #iptables
+# git clone -b main https://github.com/budaig/luci-app-parentcontrol package/diy/parentcontrol
+git clone -b main https://github.com/AresDown/luci-app-parentcontrol package/diy/parentcontrol   #(fw4)
 # ## ---------------------------------------------------------
 
 
@@ -356,6 +356,12 @@ rm -rf feeds/luci/applications/luci-app-xray || echo "Failed to delete /luci-app
 
 # ## --------------- nikki-rs (clash-rs) -----------------------------
 git clone -b main https://github.com/CHKayanami/OpenWrt-nikki-rs package/diy/nikki-rs
+# cp -f ${GITHUB_WORKSPACE}/_modFiles/2nikkirs/bdconfig.yaml package/diy/nikki-rs/nikki-rs/files/default.yaml
+# if [ $? -eq 0 ]; then
+    # echo "bdconfig.yaml copied"
+# else
+    # echo "bdconfig.yaml copy failed"
+# fi
 
 # ## -------------- Dae   内核 >= 5.17 (immortalwrt 已包含) #As a successor of v2rayA, dae abandoned v2ray-core to meet the needs of users more freely.# ---------------------------
 
